@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mavron - Luxury Bathroom Solutions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2c3e50;
+            background: #f8f9fa;
+            line-height: 1.6;
+        }
+        
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(30, 58, 58, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 30px;
+        }
+        
+        .nav-logo {
+            color: #d4af37;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-logo-icon {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        
+        .nav-center {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+        
+        .nav-menu a {
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 5px 0;
+            font-weight: 500;
+        }
+        
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-right {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        
+        .nav-social a {
+            color: #d4af37;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-social a:hover {
+            transform: scale(1.15);
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            color: #d4af37;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #e74c3c;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+        
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #d4af37;
+            transition: all 0.3s ease;
+        }
+        
+        /* Hero Section - Carousel */
+        .hero {
+            margin-top: 70px;
+            height: 600px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.8s cubic-bezier(0.45, 0, 0.55, 1);
+        }
+        
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .carousel-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(30, 58, 58, 0.85), rgba(45, 85, 85, 0.85));
+            z-index: 1;
+        }
+        
+        .carousel-slide::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+            z-index: 2;
+        }
+        
+        .slide-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            animation: kenBurns 10s ease-in-out infinite alternate;
+        }
+        
+        @keyframes kenBurns {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.1);
+            }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+            padding: 0 20px;
+            animation: fadeInUp 1s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 72px);
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: slideInLeft 1s ease 0.3s both;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero p {
+            font-size: clamp(16px, 2.5vw, 20px);
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            color: #fff;
+            animation: slideInRight 1s ease 0.5s both;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .hero-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: #d4af37;
+            color: #1e3a3a;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 2px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            font-size: 14px;
+            animation: fadeIn 1s ease 0.8s both;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .hero-btn:hover {
+            background: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+        
+        .carousel-nav {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+        
+        .carousel-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid #d4af37;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-dot.active {
+            background: #d4af37;
+            transform: scale(1.3);
+        }
+        
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 50px;
+            height: 50px;
+            background: rgba(212, 175, 55, 0.3);
+            border: 2px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+            color: #d4af37;
+            font-size: 24px;
+        }
+        
+        .carousel-arrow:hover {
+            background: rgba(212, 175, 55, 0.8);
+            transform: translateY(-50%) scale(1.1);
+        }
+        
+        .carousel-arrow.prev {
+            left: 30px;
+        }
+        
+        .carousel-arrow.next {
+            right: 30px;
+        }
+        
+        /* Category Filter */
+        .category-filter {
+            background: white;
+            padding: 30px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 70px;
+            z-index: 999;
+        }
+        
+        .filter-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            color: #2c3e50;
+            cursor: pointer;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #1e3a3a;
+            color: #d4af37;
+            border-color: #1e3a3a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(30, 58, 58, 0.2);
+        }
+        
+        /* Products Section */
+        .products-section {
+            max-width: 1400px;
+            margin: 60px auto;
+            padding: 0 30px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: clamp(32px, 5vw, 42px);
+            font-weight: 300;
+            color: #2c3e50;
+            margin-bottom: 50px;
+            letter-spacing: 3px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            animation: fadeInScale 0.6s ease both;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+        
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.18);
+        }
+        
+        .product-image-container {
+            position: relative;
+            width: 100%;
+            padding-top: 75%; /* 4:3 Aspect Ratio */
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+        
+        .product-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        
+        .product-badge.new {
+            background: #27ae60;
+        }
+        
+        .product-content {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .product-category {
+            font-size: 11px;
+            color: #95a5a6;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .product-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 12px;
+            line-height: 1.3;
+            min-height: 52px;
+        }
+        
+        .product-description {
+            font-size: 13px;
+            color: #7f8c8d;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+        
+        .product-specs {
+            font-size: 12px;
+            color: #95a5a6;
+            margin-bottom: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #ecf0f1;
+        }
+        
+        .product-specs p {
+            margin-bottom: 5px;
+        }
+        
+        .product-specs strong {
+            color: #d4af37;
+            font-weight: 600;
+        }
+        
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+        
+        .product-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1e3a3a;
+        }
+        
+        .price-old {
+            font-size: 16px;
+            color: #95a5a6;
+            text-decoration: line-through;
+            margin-right: 8px;
+        }
+        
+        .add-to-cart-btn {
+            padding: 12px 28px;
+            background: #d4af37;
+            color: #1e3a3a;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        
+        .add-to-cart-btn:hover {
+            background: #1e3a3a;
+            color: #d4af37;
+            transform: scale(1.05);
+        }
+        
+        .add-to-cart-btn:active {
+            transform: scale(0.95);
+        }
+        
+        /* Cart Sidebar */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+            transition: right 0.4s ease;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-sidebar.active {
+            right: 0;
+        }
+        
+        .cart-header {
+            padding: 25px 30px;
+            background: #1e3a3a;
+            color: #d4af37;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #d4af37;
+        }
+        
+        .cart-header h2 {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        
+        .close-cart {
+            background: none;
+            border: none;
+            color: #d4af37;
+            font-size: 28px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            padding: 5px;
+            line-height: 1;
+        }
+        
+        .close-cart:hover {
+            transform: rotate(90deg);
+        }
+        
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 30px;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        
+        .cart-item-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+        
+        .cart-item-price {
+            font-size: 16px;
+            color: #d4af37;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #d4af37;
+            background: white;
+            color: #d4af37;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: #d4af37;
+            color: white;
+        }
+        
+        .quantity-display {
+            font-weight: 600;
+            min-width: 30px;
+            text-align: center;
+        }
+        
+        .remove-item {
+            margin-left: auto;
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 5px;
+            transition: transform 0.2s ease;
+        }
+        
+        .remove-item:hover {
+            transform: scale(1.2);
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #95a5a6;
+        }
+        
+        .cart-empty svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.3;
+        }
+        
+        .cart-footer {
+            padding: 25px 30px;
+            border-top: 2px solid #ecf0f1;
+            background: #f8f9fa;
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .cart-total-label {
+            color: #2c3e50;
+            letter-spacing: 1px;
+        }
+        
+        .cart-total-amount {
+            color: #d4af37;
+            font-size: 28px;
+        }
+        
+        .checkout-btn {
+            width: 100%;
+            padding: 15px;
+            background: #1e3a3a;
+            color: #d4af37;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+        
+        .checkout-btn:hover {
+            background: #d4af37;
+            color: #1e3a3a;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(212, 175, 55, 0.3);
+        }
+        
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1999;
+        }
+        
+        .cart-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #1e3a3a;
+            color: #d4af37;
+            padding: 60px 30px 30px;
+            margin-top: 80px;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+        
+        .footer-section p,
+        .footer-section a {
+            color: rgba(212, 175, 55, 0.8);
+            font-size: 14px;
+            line-height: 1.8;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a:hover {
+            color: #d4af37;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            color: rgba(212, 175, 55, 0.6);
+            font-size: 13px;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 30px;
+            background: #27ae60;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+            transform: translateX(500px);
+            transition: transform 0.4s ease;
+            z-index: 3000;
+            font-weight: 500;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-center {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: rgba(30, 58, 58, 0.98);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+                transition: left 0.3s ease;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+                z-index: 999;
+                height: calc(100vh - 70px);
+            }
+            
+            .nav-center.active {
+                left: 0;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 20px;
+                width: 100%;
+                text-align: center;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                padding: 0 15px;
+            }
+            
+            .products-section {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <div class="nav-logo-icon">M</div>
+                <span>MAVRON</span>
+            </a>
+            <div class="nav-center" id="navCenter">
+                <ul class="nav-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <div class="nav-social">
+                    <a href="https://instagram.com/mavronbathrooms" target="_blank" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                    <a href="mailto:info@mavronbathrooms.com" aria-label="Email">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </a>
+                </div>
+                <div class="cart-icon" id="cartIcon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Cart Overlay -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h2>Shopping Cart</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <p>Your cart is empty</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span class="cart-total-label">Total:</span>
+                <span class="cart-total-amount" id="cartTotal">$0</span>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">Product added to cart!</div>
+
+    <!-- Hero Section - Carousel -->
+    <section class="hero" id="home">
+        <div class="carousel">
+            <div class="carousel-track" id="carouselTrack">
+                <!-- Slide 1 -->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=1600&q=80" alt="Luxury Bathroom" class="slide-bg">
+                    <div class="hero-content">
+                        <h1>MAVRON</h1>
+                        <p>Luxury Bathroom Elegance</p>
+                        <a href="#products" class="hero-btn">Shop Now</a>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=1600&q=80" alt="Modern Bathroom" class="slide-bg">
+                    <div class="hero-content">
+                        <h1>PREMIUM MIRRORS</h1>
+                        <p>Illuminate Your Space with LED Technology</p>
+                        <a href="#products" class="hero-btn">Explore Mirrors</a>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=1600&q=80" alt="Shower Systems" class="slide-bg">
+                    <div class="hero-content">
+                        <h1>SHOWER SYSTEMS</h1>
+                        <p>Transform Your Daily Routine</p>
+                        <a href="#products" class="hero-btn">Discover More</a>
+                    </div>
+                </div>
+                <!-- Slide 4 -->
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=1600&q=80" alt="Faucets" class="slide-bg">
+                    <div class="hero-content">
+                        <h1>DESIGNER FAUCETS</h1>
+                        <p>Golden Finishes & Premium Quality</p>
+                        <a href="#products" class="hero-btn">View Collection</a>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-arrow prev" onclick="prevSlide()">‹</div>
+            <div class="carousel-arrow next" onclick="nextSlide()">›</div>
+            <div class="carousel-nav" id="carouselNav"></div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <div class="category-filter">
+        <div class="filter-container">
+            <button class="filter-btn active" onclick="filterProducts('all')">All Products</button>
+            <button class="filter-btn" onclick="filterProducts('mirrors')">LED Mirrors</button>
+            <button class="filter-btn" onclick="filterProducts('faucets')">Faucets</button>
+            <button class="filter-btn" onclick="filterProducts('shower')">Shower Systems</button>
+            <button class="filter-btn" onclick="filterProducts('accessories')">Accessories</button>
+            <button class="filter-btn" onclick="filterProducts('furnishings')">Furnishings</button>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products-section" id="products">
+        <h2 class="section-title">Our Premium Collection</h2>
+        <div class="products-grid" id="productsGrid"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>MAVRON</h3>
+                <p>Luxury bathroom solutions combining timeless elegance with modern innovation.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#about">About Us</a>
+                <a href="#products">Products</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>123 Design Boulevard<br>New York, NY 10001</p>
+                <p>Phone: +1 (800) 555-6287</p>
+                <p>Email: info@mavronbathrooms.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Business Hours</h3>
+                <p>Monday - Friday: 9:00 AM - 6:00 PM</p>
+                <p>Saturday: 10:00 AM - 4:00 PM</p>
+                <p>Sunday: Closed</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Mavron Luxury Bathrooms. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Products Data
+        const products = [
+            {
+                id: 1,
+                name: "Monaco LED Mirror",
+                category: "mirrors",
+                price: 35999,
+                oldPrice: 47999,
+                image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=600&q=80",
+                description: "Elegant rectangular LED mirror with touch sensor control and anti-fog technology.",
+                specs: "800 x 600mm | Touch Control | Anti-fog",
+                badge: "Sale"
+            },
+            {
+                id: 2,
+                name: "Infinity Edge LED Mirror",
+                category: "mirrors",
+                price: 47999,
+                image: "https://images.unsplash.com/photo-1605774337664-7a846e9cdf17?w=600&q=80",
+                description: "Frameless LED mirror with infinity edge lighting effect and energy-efficient LEDs.",
+                specs: "Multiple Sizes | Infinity Edge | Demister",
+                badge: "New"
+            },
+            {
+                id: 3,
+                name: "Smart Touch LED Mirror",
+                category: "mirrors",
+                price: 59999,
+                image: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?w=600&q=80",
+                description: "Advanced mirror with touch controls, dimming function, and Bluetooth connectivity.",
+                specs: "Smart Touch | Bluetooth | 3000K-6000K",
+                badge: "New"
+            },
+            {
+                id: 4,
+                name: "Waterfall Basin Faucet",
+                category: "faucets",
+                price: 23199,
+                oldPrice: 27999,
+                image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80",
+                description: "Stunning waterfall spout design creates cascading water effect.",
+                specs: "Single Handle | Multiple Finishes",
+                badge: "Sale"
+            },
+            {
+                id: 5,
+                name: "Imperial Wall Mounted Faucet",
+                category: "faucets",
+                price: 31999,
+                image: "https://images.unsplash.com/photo-1585829365295-ab7cd400c167?w=600&q=80",
+                description: "Stunning wall-mounted faucet with cross handles and elegant spout design.",
+                specs: "Chrome, Gold, Matte Black | Wall-mounted"
+            },
+            {
+                id: 6,
+                name: "Bridge Kitchen Faucet",
+                category: "faucets",
+                price: 36799,
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&q=80",
+                description: "Classic bridge design with modern performance and pull-down spray.",
+                specs: "Pull-down Spray | Ceramic Valve | 9 inches"
+            },
+            {
+                id: 7,
+                name: "Thermostatic Shower System",
+                category: "shower",
+                price: 71999,
+                image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=600&q=80",
+                description: "Advanced thermostatic valve maintains consistent water temperature.",
+                specs: "Temperature Control | Anti-scald | Rainfall Head",
+                badge: "New"
+            },
+            {
+                id: 8,
+                name: "Luxury Rain Shower",
+                category: "shower",
+                price: 43999,
+                oldPrice: 55999,
+                image: "https://images.unsplash.com/photo-1595514535116-9e0be5fa83e6?w=600&q=80",
+                description: "Extra-large rainfall showerhead creates spa-like experience.",
+                specs: "12-inch Square | 2.5 GPM",
+                badge: "Sale"
+            },
+            {
+                id: 9,
+                name: "Multi-Function Shower Panel",
+                category: "shower",
+                price: 95999,
+                image: "https://images.unsplash.com/photo-1600607687644-c7171b42498f?w=600&q=80",
+                description: "Complete shower tower with multiple spray functions and body jets.",
+                specs: "6 Body Jets | Rain, Massage, Mist"
+            },
+            {
+                id: 10,
+                name: "Towel Bar Collection",
+                category: "accessories",
+                price: 7199,
+                image: "https://images.unsplash.com/photo-1564540574859-0dfb1d5e8bfc?w=600&q=80",
+                description: "Premium towel bars in various lengths with solid brass construction.",
+                specs: "18\", 24\", 30\" | Solid Brass"
+            },
+            {
+                id: 11,
+                name: "Robe Hook Set",
+                category: "accessories",
+                price: 4799,
+                oldPrice: 6399,
+                image: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&q=80",
+                description: "Elegant robe hooks with concealed mounting hardware.",
+                specs: "10 lbs capacity | Wall-mounted",
+                badge: "Sale"
+            },
+            {
+                id: 12,
+                name: "Bathroom Accessory Set",
+                category: "accessories",
+                price: 22399,
+                image: "https://images.unsplash.com/photo-1600566752355-35792bedcfea?w=600&q=80",
+                description: "Five-piece accessory collection in matching finish.",
+                specs: "Towel Bar, Ring, Hook, Paper Holder, Robe Hook"
+            },
+            {
+                id: 13,
+                name: "Floating Vanity Cabinet",
+                category: "furnishings",
+                price: 103999,
+                image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80",
+                description: "Wall-mounted vanity with seamless integration and ample storage.",
+                specs: "800mm, 1000mm, 1200mm | Solid Wood",
+                badge: "New"
+            },
+            {
+                id: 14,
+                name: "Marble Top Vanity",
+                category: "furnishings",
+                price: 127999,
+                oldPrice: 151999,
+                image: "https://images.unsplash.com/photo-1600210491369-e753d80a41f3?w=600&q=80",
+                description: "Luxurious vanity featuring genuine marble countertop.",
+                specs: "Genuine Marble | Carrara White, Calacatta Gold",
+                badge: "Sale"
+            },
+            {
+                id: 15,
+                name: "Contemporary Storage Tower",
+                category: "furnishings",
+                price: 55999,
+                image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=600&q=80",
+                description: "Tall storage cabinet with adjustable shelves and soft-close doors.",
+                specs: "1800mm Height | Adjustable Shelves | Soft-close"
+            }
+        ];
+
+        // Cart State
+        let cart = [];
+
+        // DOM Elements
+        const productsGrid = document.getElementById('productsGrid');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartSidebar = document.getElementById('cartSidebar');
+        const cartOverlay = document.getElementById('cartOverlay');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartCount = document.getElementById('cartCount');
+        const cartTotal = document.getElementById('cartTotal');
+        const notification = document.getElementById('notification');
+        const hamburger = document.getElementById('hamburger');
+        const navCenter = document.getElementById('navCenter');
+
+        // Initialize
+        function init() {
+            renderProducts(products);
+            loadCart();
+        }
+
+        // Render Products
+        function renderProducts(productsToRender) {
+            productsGrid.innerHTML = productsToRender.map(product => `
+                <div class="product-card" data-category="${product.category}">
+                    <div class="product-image-container">
+                        <img src="${product.image}" alt="${product.name}" class="product-image">
+                        ${product.badge ? `<div class="product-badge ${product.badge.toLowerCase()}">${product.badge}</div>` : ''}
+                    </div>
+                    <div class="product-content">
+                        <div class="product-category">${product.category}</div>
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-specs">
+                            <p><strong>Specs:</strong> ${product.specs}</p>
+                        </div>
+                        <div class="product-footer">
+                            <div>
+                                ${product.oldPrice ? `<span class="price-old">₹${product.oldPrice.toLocaleString('en-IN')}</span>` : ''}
+                                <div class="product-price">₹${product.price.toLocaleString('en-IN')}</div>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCart(${product.id})">
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Products
+        function filterProducts(category) {
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (category === 'all') {
+                renderProducts(products);
+            } else {
+                const filtered = products.filter(p => p.category === category);
+                renderProducts(filtered);
+            }
+        }
+
+        // Add to Cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.quantity++;
+            } else {
+                cart.push({ ...product, quantity: 1 });
+            }
+
+            saveCart();
+            updateCart();
+            showNotification();
+        }
+
+        // Remove from Cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveCart();
+            updateCart();
+        }
+
+        // Update Quantity
+        function updateQuantity(productId, change) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    saveCart();
+                    updateCart();
+                }
+            }
+        }
+
+        // Update Cart UI
+        function updateCart() {
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+
+            cartCount.textContent = itemCount;
+            cartTotal.textContent = `₹${total.toLocaleString('en-IN')}`;
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"></circle>
+                            <circle cx="20" cy="21" r="1"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                        <p>Your cart is empty</p>
+                    </div>
+                `;
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.name}</div>
+                            <div class="cart-item-price">₹${item.price.toLocaleString('en-IN')}</div>
+                            <div class="cart-item-controls">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                                <span class="quantity-display">${item.quantity}</span>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                                <button class="remove-item" onclick="removeFromCart(${item.id})">×</button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Save Cart to LocalStorage
+        function saveCart() {
+            localStorage.setItem('mavronCart', JSON.stringify(cart));
+        }
+
+        // Load Cart from LocalStorage
+        function loadCart() {
+            const savedCart = localStorage.getItem('mavronCart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+                updateCart();
+            }
+        }
+
+        // Show Notification
+        function showNotification() {
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+
+        // Toggle Cart
+        function toggleCart() {
+            cartSidebar.classList.toggle('active');
+            cartOverlay.classList.toggle('active');
+            document.body.style.overflow = cartSidebar.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        // Checkout
+        function checkout() {
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            alert('Proceeding to checkout!\nTotal: ₹' + total.toLocaleString('en-IN'));
+        }
+
+        // Event Listeners
+        cartIcon.addEventListener('click', toggleCart);
+        closeCart.addEventListener('click', toggleCart);
+        cartOverlay.addEventListener('click', toggleCart);
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navCenter.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navCenter.classList.remove('active');
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Carousel Functionality
+        let currentSlide = 0;
+        const totalSlides = 4;
+        const carouselTrack = document.getElementById('carouselTrack');
+        const carouselNav = document.getElementById('carouselNav');
+
+        // Create navigation dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('div');
+            dot.classList.add('carousel-dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            carouselNav.appendChild(dot);
+        }
+
+        function updateCarousel() {
+            carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+            
+            // Update dots
+            document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateCarousel();
+        }
+
+        // Auto-advance carousel
+        setInterval(nextSlide, 5000);
+
+        // Initialize App
+        init();
+    </script>
+</body>
+</html>
